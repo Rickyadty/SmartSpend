@@ -1,26 +1,107 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --bg: #E4E6EF;
+  --text: #0A1F4D;
+  --text-muted: #4A5573;
+  --accent: #A9B7E3;
+  --border: #6B7492;
+  --success: #17663A;
+  --warning: #7A4B00;
+  --danger: #A32020;
+
+  --raised: -5px -5px 10px #ffffff, 5px 5px 10px #c3c6d4;
+  --raised-sm: -3px -3px 6px #ffffff, 3px 3px 6px #c3c6d4;
+  --inset: inset -3px -3px 6px #ffffff, inset 3px 3px 6px #c3c6d4;
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-bg: var(--bg);
+  --color-text: var(--text);
+  --color-text-muted: var(--text-muted);
+  --color-accent: var(--accent);
+  --color-border-strong: var(--border);
+  --color-success: var(--success);
+  --color-warning: var(--warning);
+  --color-danger: var(--danger);
+  --font-sans: var(--font-plus-jakarta), system-ui, sans-serif;
+  --radius-control: 12px;
+  --radius-card: 16px;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html {
+  background-color: var(--bg);
+  color: var(--text);
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background-color: var(--bg);
+  color: var(--text);
+  font-family: var(--font-plus-jakarta), system-ui, sans-serif;
+  font-size: 16px;
+  line-height: 1.5;
+}
+
+.neu-raised {
+  background-color: var(--bg);
+  box-shadow: var(--raised);
+}
+
+.neu-raised-sm {
+  background-color: var(--bg);
+  box-shadow: var(--raised-sm);
+}
+
+.neu-inset {
+  background-color: var(--bg);
+  box-shadow: var(--inset);
+}
+
+.neu-input {
+  background-color: var(--bg);
+  box-shadow: var(--inset);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  color: var(--text);
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+a[href],
+button,
+summary,
+select,
+label[for],
+input[type="checkbox"],
+input[type="radio"],
+[role="button"],
+[role="tab"],
+[role="switch"] {
+  cursor: pointer;
+}
+
+button:disabled,
+input:disabled,
+select:disabled,
+textarea:disabled,
+[aria-disabled="true"] {
+  cursor: not-allowed;
+}
+
+*:focus-visible {
+  outline: 2px solid var(--text);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
 }
