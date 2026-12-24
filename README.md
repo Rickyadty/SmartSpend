@@ -1,4 +1,4 @@
-# 💸 SmartSpend
+# SmartSpend
 
 **Kelola uang saku dengan lebih cerdas, tanpa ribet.**
 
