@@ -19,16 +19,12 @@ import type { UserProfile } from "@/types/database";
 import { buttonVariants } from "@/components/ui/button";
 import { SOFT_SPRING } from "@/components/ui/motion";
 import { SignOutButton } from "@/components/auth/signout-button";
+import {
+  MobileFloatingNav,
+  type MobileNavItem,
+} from "@/components/layout/mobile-floating-nav";
 
-interface NavItem {
-  href: string;
-  label: string;
-  shortLabel: string;
-  icon: React.ComponentType<{ className?: string; "aria-hidden"?: boolean }>;
-  showInMobileBar?: boolean;
-}
-
-const NAV_ITEMS: NavItem[] = [
+const NAV_ITEMS: MobileNavItem[] = [
   {
     href: "/dashboard",
     label: "Dashboard",
@@ -225,50 +221,13 @@ export function AppShell({ profile, email, children }: AppShellProps) {
           </div>
         </header>
 
-        <main className="mx-auto w-full max-w-6xl flex-1 px-4 pb-24 pt-6 sm:px-6 md:pb-10 md:pt-8">
+        <main className="mx-auto w-full max-w-6xl flex-1 px-4 pb-28 pt-6 sm:px-6 md:pb-10 md:pt-8">
           {children}
         </main>
       </div>
 
-      {/* Mobile Bottom Navigation */}
-      <LayoutGroup id="mobile-nav">
-        <nav
-          aria-label="Navigasi bawah"
-          className="fixed inset-x-0 bottom-0 z-30 grid grid-cols-5 border-t border-[#cfd3e1] bg-[var(--bg)] px-1 py-1.5 md:hidden"
-        >
-          {NAV_ITEMS.filter((item) => item.showInMobileBar).map((item) => {
-            const Icon = item.icon;
-            const active = isRouteActive(pathname, item.href);
-            return (
-              <Link
-                key={item.href}
-                href={item.href}
-                aria-current={active ? "page" : undefined}
-                className={cn(
-                  "relative flex min-h-11 flex-col items-center justify-center gap-0.5 rounded-[12px] px-1 py-1.5 text-[12px] font-semibold transition-colors",
-                  active
-                    ? "text-[var(--text)]"
-                    : "text-[var(--text-muted)]"
-                )}
-              >
-                {active && (
-                  <motion.span
-                    layoutId="mobile-nav-active"
-                    aria-hidden="true"
-                    transition={SOFT_SPRING}
-                    className="neu-inset pointer-events-none absolute inset-0 rounded-[12px]"
-                  />
-                )}
-                <Icon
-                  className="relative z-10 h-5 w-5 shrink-0"
-                  aria-hidden={true}
-                />
-                <span className="relative z-10 truncate">{item.shortLabel}</span>
-              </Link>
-            );
-          })}
-        </nav>
-      </LayoutGroup>
+      {/* Mobile Floating Pill Navigation */}
+      <MobileFloatingNav items={NAV_ITEMS} pathname={pathname} />
     </div>
   );
 }

@@ -73,7 +73,7 @@ export function HomeInteractive() {
       >
         <span className="text-[20px] font-bold tracking-tight">SmartSpend</span>
         <nav aria-label="Akses akun" className="flex items-center gap-3">
-          <motion.div
+          {/* <motion.div
             whileHover={{ y: -1 }}
             whileTap={{ scale: 0.97 }}
             transition={SOFT_SPRING}
@@ -96,7 +96,7 @@ export function HomeInteractive() {
             >
               Buat Akun
             </Link>
-          </motion.div>
+          </motion.div> */}
         </nav>
       </motion.header>
 
